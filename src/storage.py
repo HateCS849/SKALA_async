@@ -61,6 +61,8 @@ def save_and_compare(
 
     results: list[PerfResult] = []
 
+    # time.perf_counter()는 시스템 시각 변경(NTP 보정 등)에 영향받지 않는
+    # 단조 증가 카운터라 벤치마크 측정에 time.time()보다 적합하다.
     # --- CSV ---
     t0 = time.perf_counter()
     df.to_csv(csv_path, index=False)

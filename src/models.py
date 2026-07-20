@@ -74,6 +74,7 @@ class CountryInfo(BaseModel):
     @field_validator("alpha2", "alpha3")
     @classmethod
     def upper_code(cls, v: str | None) -> str | None:
+        # countries.dev가 cca2/cca3를 소문자로 내려주는 경우가 있어 항상 대문자로 정규화.
         return v.upper() if v else v
 
     @staticmethod

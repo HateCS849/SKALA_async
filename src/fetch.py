@@ -41,6 +41,8 @@ async def _get_json(client: httpx.AsyncClient, url: str, source: str) -> dict[st
         resp.raise_for_status()
         return resp.json()
     except (httpx.HTTPError, ValueError) as exc:
+        # ValueError도 함께 잡는 이유: 200 응답이어도 본문이 JSON이 아니면
+        # resp.json()이 httpx.HTTPError가 아닌 ValueError를 던진다.
         raise FetchError(source, exc) from exc
 
 

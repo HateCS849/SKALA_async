@@ -28,6 +28,8 @@ async def run_pipeline() -> None:
         if isinstance(value, Exception):
             print(f"[경고] {key} 수집 실패: {value}")
 
+    # 하나라도 실패하면 전체를 중단한다: storage._records_to_dataframe가
+    # 3개 소스를 하나의 행으로 조인하므로 부분 데이터로는 저장 단계를 진행할 수 없다.
     if isinstance(raw["open_meteo"], Exception) or isinstance(
         raw["countries_dev"], Exception
     ) or isinstance(raw["ip_api"], Exception):
