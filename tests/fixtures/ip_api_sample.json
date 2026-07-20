@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "country": "United States",
+  "countryCode": "US",
+  "regionName": "Virginia",
+  "city": "Ashburn",
+  "isp": "Google LLC",
+  "lat": 39.03,
+  "lon": -77.5,
+  "query": "8.8.8.8"
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "name": {
+      "common": "South Korea",
+      "official": "Republic of Korea"
+    },
+    "capital": ["Seoul"],
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "population": 51780579,
+    "area": 100210,
+    "cca2": "KR",
+    "cca3": "KOR"
+  }
+}
